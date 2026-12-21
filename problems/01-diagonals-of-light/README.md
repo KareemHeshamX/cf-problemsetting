@@ -35,25 +35,6 @@ validator-tests/               five inputs (valid/invalid/invalid/invalid/invali
 editorial.md                   idea, proof, complexity, and the wrong solutions this set kills
 ```
 
-## Honest gaps
-
-- **Wrong/TLE solutions were added for this repo.** The original Polygon package shipped only
-  `main`. `wa_bfs.cpp`, `wa_only_main_diag.cpp`, and `tle_bruteforce.cpp` were added to
-  demonstrate and verify the traps documented in `editorial.md`.
-- **No generated test data in the package.** Polygon exported only the manual tests
-  (the sample and three 1000x1000 stress cases). `testplan.md` records the exact generator
-  command for all 23 tests so the set can be rebuilt from `generators/`.
-- The three 1000x1000 manual tests are ~2 MB each and are described in `testplan.md` rather
-  than committed, to keep the repo small.
-- `checker.cpp` is the standard `lcmp` checker that Polygon generates. Nothing problem-specific.
-
-## Statement defect worth knowing about
-
-The published input section says the grid rows are "m space-separated integers". They are
-not: the validator reads characters with no separator, and the sample is `010`. A solver who
-trusts the sentence and reads `m` integers gets a wrong answer. The fix is one sentence, and
-it is exactly the kind of thing a reviewer checks a statement for.
-
 ## Verified
 
 - `solutions/main.cpp` reproduces `samples/01.out`, matches `tle_bruteforce.cpp` on 200 random

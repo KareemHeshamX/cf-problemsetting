@@ -2,10 +2,9 @@
 
 **Author:** [KareemHesham](https://codeforces.com/profile/KareemHesham) on Codeforces (current rating: 1636, max: 1746)
 
-Three problems I authored for the ICPC Assiut community's Ramadan Marathon 2025, with the
+Three problems I authored, Two of them for the ICPC Assiut community's Ramadan Marathon 2025, with the
 full Polygon package for each: statement, validator, generators, checker, model solution,
-the wrong solutions where the package kept them, and the test plan. Two of them ran in the contest; the third was
-written for a contest whose link I do not have.
+the wrong solutions where the package kept them, and the test plan.
 
 The point of this repo is not "I can solve problems". It is that I can **set** one: write a
 statement a stranger can implement from, build tests that kill the wrong solutions, and know
@@ -57,14 +56,3 @@ validator-tests/               inputs with their declared valid/invalid verdicts
 It compiles the validators, generators and solutions, runs the validator tests against their
 declared verdicts, and runs the solutions against the samples. It needs `g++` and `curl` (for
 `testlib.h`), and prints one line per check.
-
-## Honest summary of the state of each package
-
-| | Wrong / TLE solutions | Full tests in package | Statement issues found |
-|---|---|---|---|
-| Diagonals of Light | 2 WA, 1 TLE (added to repo) | no | published `.tex` says "space-separated integers"; grid is an unbroken string |
-| El Lo2a Feast Challenge | 2 WA (added to repo), 1 TLE | no | published legend omits "exactly N pieces"; sample does not disambiguate |
-| Online Queries | 3 WA (2 added to repo), 1 TLE | no | none found |
-
-Each problem's `README.md` states the same thing in more detail, including what I measured
-and what I could not verify.

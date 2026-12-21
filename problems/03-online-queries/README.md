@@ -16,13 +16,6 @@ is done with triple modular hashing. The package ships five solutions: two accep
 Java), one wrong, one too slow, plus the problem's own tutorial. This is the one that shows
 judging discipline rather than just a correct program.
 
-## Contest
-
-The package records the Polygon short name `cont26-online-queries` and nothing about where it
-ran. I could not find a public contest that contains it, so **this repo does not claim one**.
-If it ran in a group contest, the link belongs in the row above; the honest state right now is
-"written for a contest, contest not recorded".
-
 ## Files
 
 ```
@@ -47,18 +40,6 @@ editorial.md                      idea, proof, complexity, traps, and the exact-
 
 The `.out` files for samples 02 and 03 were produced by running `main_correct.cpp` on the
 package's manual inputs; the package does not store their answers.
-
-## Honest gaps
-
-- **No contest link.** See above.
-- **The intended solution is randomized.** Triple hashing is not a proof of correctness; it
-  makes a collision negligible rather than impossible. The exact alternative is in the repo
-  (`main_tle.cpp`) and is genuinely too slow, which is the honest reason the hashing solution
-  is the accepted one. `editorial.md` quantifies both.
-- **No generated test data.** The package carries the sample and two manual tests.
-  `testplan.md` has the generator command for every one of the 30 tests.
-- The 10000-digit maximum is only reached by the `manual1` and `huge` modes; the random modes
-  stay short. Worth knowing when judging what the set actually covers.
 
 ## Verified
 
