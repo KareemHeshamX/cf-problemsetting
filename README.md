@@ -1,6 +1,6 @@
 # Competitive programming problems, written and judged
 
-**Author:** [KareemHesham](https://codeforces.com/profile/KareemHesham) on Codeforces (current rating: 1636, max: 1746)
+**Author:** [KareemHesham](https://codeforces.com/profile/KareemHesham) on Codeforces (max rating: 1746)
 
 Three problems I authored, Two of them for the ICPC Assiut community's Ramadan Marathon 2025, with the
 full Polygon package for each: statement, validator, generators, checker, model solution,
