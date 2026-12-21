@@ -1,0 +1,43 @@
+\begin{tutorial}{Online Queries}
+
+To solve this problem efficiently, we need a way to support multiset operations while handling huge numbers (up to $10^4$ digits) and a global ``Multiply by 2'' operation.
+
+\subsection*{Handling the ``Multiply by 2'' Operation}
+
+If we were to multiply all existing elements in the multiset by 2 every time a type \texttt{4} query appears, our solution would be too slow (up to $\mathcal{O}(Q \times \mbox{size of multiset})$). 
+
+Instead of modifying the numbers already inside the multiset, we can track a \textbf{global shift counter}, let's call it $S$, which counts the total number of type \texttt{4} queries encountered so far. 
+
+When a new element $x$ is inserted (type \texttt{1}), it is inserted at the ``current'' shift level. Let's call this level $S_{ins}$. 
+If we later want to query a number $y$ (type \texttt{2} or \texttt{3}) when the global shift counter is $S_{curr}$, we are essentially asking: \textit{Was there some inserted element $x$ such that $x \times 2^{S_{curr} - S_{ins}} = y$?}
+
+Notice that we can rewrite this equation to normalize both sides to ``shift level 0'':
+$$x \times 2^{-S_{ins}} = y \times 2^{-S_{curr}}$$
+
+This mathematical property holds true if we calculate it modulo a prime number $P$.
+
+\subsection*{Hashing Strategy}
+
+Because the queries can contain numbers up to $10^4$ digits long, we cannot store their exact values in standard integer types. We must use hashing. We will compute the value of the numbers modulo a large prime $P$. 
+
+Let $inv2$ be the modular inverse of $2$ modulo $P$. Since $P$ is an odd prime, $inv2 = \frac{P+1}{2}$.
+We maintain a global multiplier $M$ which is equivalent to $inv2^{S_{curr}} \pmod P$. Initially, $M = 1$. Every time a type \texttt{4} query appears, we update $M = (M \times inv2) \pmod P$.
+
+Now, the operations become very simple:
+\begin{enumerate}
+    \item \textbf{Insert (Type 1):} We are given $x$. We compute its ``normalized hash'' as $(x \pmod P) \times M \pmod P$. We add this hash to our data structure.
+    \item \textbf{Query/Remove (Type 2 \& 3):} We are given a huge decimal string $y$. We compute its value modulo $P$ by processing it digit by digit (or block by block for speed). Then, its normalized hash is $(y \pmod P) \times M \pmod P$. We then check or remove this hash from our data structure.
+\end{enumerate}
+
+\subsection*{Avoiding Hash Collisions}
+
+A single hash modulo $10^9+7$ is not enough and will easily fail against strong test cases (or deliberate anti-hash tests) due to the Birthday Paradox. 
+To guarantee correctness, we should use \textbf{double or triple modular hashing}. We pick 2 or 3 large prime numbers (e.g., $1150439839$, $1450873751$, $1464507013$) and compute the normalized hashes for each prime simultaneously. We then store the tuple of hashes in an \texttt{std::map} or an \texttt{std::unordered\_map} with a custom hash function.
+
+\subsection*{Complexity}
+\begin{itemize}
+    \item \textbf{Time Complexity:} For type \texttt{1} and type \texttt{4}, the operations are $\mathcal{O}(1)$. For type \texttt{2} and \texttt{3}, reading the string and computing its modulo takes $\mathcal{O}(L)$ where $L$ is the length of the string. The map operations take expected $\mathcal{O}(1)$ time. Overall time complexity is $\mathcal{O}(Q + \sum L)$, which is highly efficient.
+    \item \textbf{Space Complexity:} We store at most $Q$ elements in our hash map, taking $\mathcal{O}(Q)$ memory.
+\end{itemize}
+
+\end{tutorial}

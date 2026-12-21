@@ -1,0 +1,4 @@
+.testlib/
+*.exe
+*.o
+a.out

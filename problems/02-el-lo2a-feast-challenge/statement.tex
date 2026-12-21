@@ -1,0 +1,44 @@
+\begin{problem}{El Lo2a Feast Challenge}{standard input}{standard output}{1 second}{256 megabytes}
+
+In the heart of Assiut, during the lively nights of Ramadan, $Kareem$ faces a delicious yet serious challenge. Every Iftar, his mother prepares a grand feast, but before he can enjoy dates and soup, he must complete a tradition, eating exactly $K$ slices of El Lo2a!
+
+Now, El Lo2a isn't just any ordinary dessert. El Lo2a is a crispy, golden delight, each one filled with a mix of cream, fresh strawberries, pistachios, and crunchy baklava. Each piece is carefully cut into $7$, $8$, or $9$ slices, making every bite an explosion of flavors! Kareem, being both strategic and hungry, wonders:
+
+``In how many different ways can I eat exactly $K$ slices by choosing a sequence of El Lo2a?``
+
+But there's a catch! He must eat them in order, just as they are served. The choices are plenty, but time is short. Maghrib prayer is moments away, and $Kareem$ doesn't want to miss a single bite before Iftar officially begins.
+
+Can you help $Kareem$ count the number of ways he can devour his El Lo2a and reach exactly $K$ slices before time runs out?
+
+\InputFile
+The first line of input will contain a single integer $T$, denoting the number of test cases. $(1 \le T \le 10^5)$
+
+Each test case consists of a single line of input, containing two space-separated integers $N$ and $K$ where:
+
+\begin{itemize}
+  \item $N$ represents the number of El Lo2a pieces. $(1 \le N \le 10^4)$
+  \item $K$ represents the exact number of slices $Kareem$ wants to eat. $(1 \le K \le 10^4)$.
+\end{itemize}
+
+\OutputFile
+For each test case, print the answer $mod$ $10^9 + 7$ on a separate line.
+
+\Example
+
+\begin{example}
+\exmpfile{example.01}{example.01.a}%
+\end{example}
+
+\Note
+\bf{Explanation of the first test :}
+
+First way is {$7,9$},
+
+Second way is {$9,7$}.
+
+Third way is {$8,8$}.
+
+Total number of ways is $3$.
+
+\end{problem}
+

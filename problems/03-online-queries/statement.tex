@@ -1,0 +1,46 @@
+\begin{problem}{Online Queries}{standard input}{standard output}{1 second}{256 megabytes}
+
+You are given a multiset of positive integers, which is initially empty. You are required to process $q$ queries.
+
+Each query is of one of the following four types:
+\begin{itemize}
+    \item \texttt{1 x} --- Add the integer $x$ to the multiset.
+    \item \texttt{2 x} --- Erase exactly one occurrence of the integer $x$ from the multiset. If $x$ is not present in the multiset, the state of the multiset remains unchanged.
+    \item \texttt{3 x} --- Determine whether the integer $x$ is present in the multiset.
+    \item \texttt{4} --- Multiply every element currently present in the multiset by $2$.
+\end{itemize}
+
+Your task is to answer all queries of type \texttt{3}.
+
+
+\InputFile
+The first line contains a single integer $q$ ($1 \le q \le 2 \cdot 10^5$) --- the number of queries.
+
+Each of the following $q$ lines describes a single query. The format of the query depends on its type:
+\begin{itemize}
+    \item For a query of type \texttt{1}, the format is \texttt{1 x} ($1 \le x \le 10^9$).
+    \item For a query of type \texttt{2} or \texttt{3}, the format is \texttt{t x} ($t \in \{2, 3\}$), where $x$ is a positive integer given in standard decimal notation without leading zeros.
+    \item For a query of type \texttt{4}, the format is simply \texttt{4}.
+\end{itemize}
+
+It is guaranteed that:
+\begin{itemize}
+    \item The length of the string representation of $x$ in any query of type \texttt{2} or \texttt{3} does not exceed $10^4$ digits.
+    \item The sum of the lengths of the string representations of $x$ across all queries of type \texttt{2} and \texttt{3} does not exceed $2 \cdot 10^5$.
+\end{itemize}
+
+
+\OutputFile
+For each query of type \texttt{3}, output \texttt{YES} if the queried integer $x$ is present in the multiset, and \texttt{NO} otherwise. 
+
+Each answer should be printed on a new line.
+
+
+\Example
+
+\begin{example}
+\exmpfile{example.01}{example.01.a}%
+\end{example}
+
+\end{problem}
+
