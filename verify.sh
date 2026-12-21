@@ -110,7 +110,7 @@ cc $P2/solutions/wa_int_overflow.cpp "$BIN/p2_wa_ovf" && {
   check_sample "wa_int_overflow.cpp (passes sample 01)" "$BIN/p2_wa_ovf" $P2/samples/01.in $P2/samples/01.out
   check_wa "wa_int_overflow.cpp (fails 1000 8000)" "$BIN/p2_wa_ovf" "$BIN/p2_ovf.in" "$BIN/p2_ovf.out"
 } || no "wa_int_overflow.cpp compiles"
-cc $P2/solutions/solution.cpp "$BIN/p2_tle" && ok "solution.cpp compiles (tagged TLE, not run)" || no "solution.cpp compiles"
+cc "$P2/solutions/TLE&MLE.cpp" "$BIN/p2_tle" && ok "TLE&MLE.cpp compiles (tagged TLE/MLE, not run)" || no "TLE&MLE.cpp compiles"
 
 echo "[3 online-queries] solutions"
 for s in main_correct main_alt; do
